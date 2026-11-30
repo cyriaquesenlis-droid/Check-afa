@@ -1923,18 +1923,18 @@
     const allNames = [...new Set(catEntries.map(e => e.prenom).concat(catRpe.map(r => r.prenom)))]
       .sort((a, b) => a.localeCompare(b, "fr"));
     const tsByPlayer = {};
-    catEntries.forEach(e => { (tsByPlayer[e.prenom] = tsByPlayer[e.prenom] || []).push(new Date(e.created_at).getTime()); });
+    catEntries.concat(catRpe).forEach(e => { (tsByPlayer[e.prenom] = tsByPlayer[e.prenom] || []).push(new Date(e.created_at).getTime()); });
 
-    // "Dans le suivi" = a rempli le questionnaire dans les 28 jours avant le jour affiché.
+    // "Dans le suivi" = a répondu (questionnaire ou RPE) dans les 28 jours avant le jour affiché.
     function statusOn(name, dayDate){
       const end = new Date(dayDate.getFullYear(), dayDate.getMonth(), dayDate.getDate(), 23, 59, 59, 999).getTime();
       const all = tsByPlayer[name] || [];
       const before = all.filter(t => t <= end);
-      if(all.length === 0) return { active: false, reason: "a seulement fait le RPE, jamais le questionnaire" };
-      if(before.length === 0) return { active: false, reason: "premier questionnaire après ce jour" };
+      if(all.length === 0) return { active: false, reason: "aucune réponse" };
+      if(before.length === 0) return { active: false, reason: "première réponse après ce jour" };
       const last = Math.max(...before);
       if(end - last <= 28 * 86400000) return { active: true };
-      return { active: false, reason: "dernier questionnaire le " + new Date(last).toLocaleDateString("fr-FR") +
+      return { active: false, reason: "dernière réponse (questionnaire ou RPE) le " + new Date(last).toLocaleDateString("fr-FR") +
         " (il y a " + Math.floor((end - last) / (7 * 86400000)) + " semaines)" };
     }
 
@@ -2023,7 +2023,7 @@
       mhtml = '<div class="field-label" style="margin:0;">✅ Tout le monde a répondu ce jour-là.</div>';
     } else {
       mhtml = '<div class="field-label" style="margin:0 0 6px;">N\'ont pas répondu au questionnaire (' + missing.length + ')</div>' +
-        '<div style="font-size:14px;line-height:1.6;">' + missing.map(escapeHtml).join(", ") + '</div>' +
+        '<div style="font-size:14px;line-height:1.6;">' + missing.map(n => escapeHtml(n) + (rpeByPlayer[n] ? ' <span style="color:var(--muted);font-size:12px;">(a fait le RPE)</span>' : '')).join(", ") + '</div>' +
         (answered.length === 0 ? '<div style="font-size:12px;color:var(--muted);margin-top:8px;">Personne n\'a répondu : ce jour n\'était peut-être pas demandé.</div>' : '');
     }
     if(others.length){
