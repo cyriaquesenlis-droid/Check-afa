@@ -2393,6 +2393,7 @@
 .d-grid .large{grid-column:1/-1}
 #coach-player-detail .d-grid textarea{display:block;width:100%;box-sizing:border-box;min-height:100px;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--track);background:#081035;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;resize:vertical}
 .action>div,[data-s] p{white-space:pre-line}
+#f-notes input:disabled{opacity:.6;pointer-events:none}
 .photo img[hidden]{display:none}
 #coach-player-detail .plan input,#coach-player-detail .plan select,#coach-player-detail .plan textarea{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box}
 #coach-player-detail .plan input,#coach-player-detail .plan select{height:44px;text-align:left}
@@ -2507,11 +2508,20 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
     liste("f-forts", notees.filter(x=>x[1]>=7).sort((a,b)=>b[1]-a[1]));
     liste("f-axes", notees.filter(x=>x[1]<=5).sort((a,b)=>a[1]-b[1]));
   }
+  let edition = false;
+  const verrou = document.createElement("button"); verrou.type = "button"; verrou.className = "btn-secondary";
+  $("f-notes").before(verrou);
+  function verrouiller(){
+    verrou.textContent = edition ? "Terminer la saisie des notes" : "Modifier les notes";
+    $("f-notes").querySelectorAll("input").forEach(x => x.disabled = !edition);
+  }
+  verrou.onclick = () => { edition = !edition; verrouiller(); if(!edition) $("f-save").click(); };
   function sliders(){
     const crit = POSTES[$("f-poste").value];
     $("f-notes").innerHTML = crit.map((c,i)=>slider("n"+i,c,0,10,(notes[$("f-poste").value]||{})[c]||0)).join("")+'<p class="f-full">0 = non évalué</p>';
     crit.forEach((c,i) => $("n"+i).oninput = e => { (notes[$("f-poste").value] ||= {})[c] = +e.target.value; $("n"+i+"-v").textContent = e.target.value; radar(); });
     radar();
+    verrouiller();
   }
   const sel = $("f-poste"), sw = document.createElement("div");
   sw.className = "switch"; panels.fiche.querySelector(".identite").after(sw);
@@ -2556,7 +2566,7 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
 
   async function load(){
     const mine = key, name = currentPlayerName, cat = currentPlayerCategorie;
-    loaded = false; $("f-save").disabled = true; notes = {};
+    loaded = false; edition = false; $("f-save").disabled = true; notes = {};
     Object.values(INFO).forEach(id => $(id).value = ""); $("f-poste").selectedIndex = 0; lock([]); sliders(); montrer(null); lireDev(); rendre(); $("f-prenom").value = name;
     $("f-msg").textContent = "Chargement…";
     const { data, error } = await sb.from("player_profiles").select("*").eq("prenom",name).eq("categorie",cat).maybeSingle();
@@ -2759,7 +2769,8 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
         crit.map(c => { const a = dep.notes[c], b = fin[c], e = a&&b ? b-a : 0;
           return '<div class="f-row"><span>'+c+'</span><b>'+(a||"–")+' → '+(b||"–")+(e ? " ("+(e>0?"+":"")+e+")" : "")+'</b></div>'; }).join("") + '</div></div>';
     } else h += '<p>'+(ancien ? "Aucune évaluation de départ sur ce cycle." : "Note les critères dans « Fiche joueur », puis enregistre le départ du cycle.")+'</p>';
-    if(!ancien) h += '<button type="button" data-do="eval">'+(dep ? "Remplacer le départ par les notes actuelles" : "Enregistrer le départ du cycle")+'</button>';
+    if(!ancien) h += '<button type="button" data-do="eval">'+(dep ? "Remplacer le départ par les notes actuelles" : "Enregistrer le départ du cycle")+'</button>'+
+      ('departAvant' in cy ? '<button type="button" class="btn-secondary" data-do="annuler">Annuler : revenir au départ précédent</button>' : '');
     h += '</div>';
 
     if(!ancien) h += '<div class="card" data-s="obj"><h3>2 objectifs</h3><div class="d-grid">'+champD("Début","cycle.debut","date",cy.debut)+champD("Bilan prévu","cycle.fin","date",cy.fin)+'</div><div class="d-grid">'+
@@ -2829,8 +2840,10 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
       const n = {...notes[poste]};
       if(!Object.values(n).some(Boolean)){ $("d-msg").textContent = "Aucune note à enregistrer"; return; }
       if(dev.cycle.depart?.poste===poste && !b.dataset.sur){ b.dataset.sur = 1; b.textContent = "Confirmer le remplacement ?"; return; }
+      dev.cycle.departAvant = dev.cycle.depart || null;
       dev.cycle.depart = {date:jour(), poste, notes:n};
     }
+    if(quoi==="annuler"){ dev.cycle.depart = dev.cycle.departAvant; delete dev.cycle.departAvant; msg = "Départ précédent rétabli"; }
     if(quoi==="action"){
       const v = id => $(id).value;
       if(!v("a-date") || !v("a-type") || !v("a-dom")){ $("d-msg").textContent = "Date, type et dominante obligatoires"; return; }
@@ -2890,7 +2903,7 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   const bouton = texte => { const b = document.createElement("button"); b.type = "button"; b.className = "btn-secondary"; b.textContent = texte; return b; };
   const semaine = $("btn-open-week"); semaine.textContent = "📅 Vue semaine"; semaine.removeAttribute("style");
   const comparer = $("c-open"), message = bouton("💬 Message au groupe"), horaires = bouton("🏋️ Planning RPE");
-  menu.append(semaine, comparer, message, horaires);
+  menu.append(semaine, comparer, horaires);
   $("categorie-filter-wrap").after(menu);
 
   // Un seul panneau ouvert à la fois
@@ -2905,6 +2918,11 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   }
   message.onclick = () => ouvrir(message);
   horaires.onclick = () => ouvrir(horaires);
+  $("btn-toggle-schedule-view").style.display = "none";
+  ecran.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if(b && b !== horaires && !planning.contains(b)) ouvrir(null);
+  });
   ouvrir(null);
 
   // Les boutons suivent les droits déjà gérés par l'application
