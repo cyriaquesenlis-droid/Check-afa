@@ -64,11 +64,11 @@
   .q-value{font-size:20px;font-weight:700;color:var(--accent);min-width:28px;text-align:right;}
   input[type="range"]{-webkit-appearance:none;width:100%;height:10px;border-radius:6px;background:var(--track);outline:none;}
   input[type="range"]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:34px;height:34px;border-radius:50%;
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
     background:var(--accent);border:4px solid var(--card);box-shadow:0 0 0 2px var(--accent);cursor:pointer;
   }
   input[type="range"]::-moz-range-thumb{
-    width:34px;height:34px;border-radius:50%;background:var(--accent);
+    width:24px;height:24px;border-radius:50%;background:var(--accent);
     border:4px solid var(--card);box-shadow:0 0 0 2px var(--accent);cursor:pointer;
   }
   .scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;}
@@ -2351,9 +2351,26 @@
 .switch button[aria-pressed="true"]{border-color:var(--accent)}
 .wrap.coach [data-panel="rpe"]{max-width:720px;margin:auto}
 .identite{display:flex;gap:18px;flex-wrap:wrap}
-.identite .f-grid{flex:1;min-width:260px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.identite .f-grid{flex:1;min-width:260px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;align-content:start}
+.identite label{min-width:0}
+#coach-player-detail .identite input,#coach-player-detail .identite select.f{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:46px;text-align:left}
+#f-naissance::-webkit-date-and-time-value{text-align:left}
+@media(max-width:600px){.identite .f-grid{grid-template-columns:minmax(0,1fr)}}
+#f-notes .f-row{font-size:16px;font-weight:600;margin-top:16px}
+#f-notes input[type=range]{display:block;height:6px;margin:12px 0 8px}
+#f-notes input[type=range]::-webkit-slider-thumb{width:20px;height:20px;border-width:3px;box-shadow:0 0 0 1px var(--accent)}
+#f-notes input[type=range]::-moz-range-thumb{width:14px;height:14px;border-width:3px}
 .photo{width:140px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer}
 .photo img,.photo span{display:flex;align-items:center;justify-content:center;width:140px;height:175px;object-fit:cover;border-radius:12px;border:2px dashed var(--track);margin-bottom:6px;box-sizing:border-box}
+.photo img[hidden]{display:none}
+#coach-player-detail .plan input,#coach-player-detail .plan select,#coach-player-detail .plan textarea{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box}
+#coach-player-detail .plan input,#coach-player-detail .plan select{height:44px;text-align:left}
+.plan input::-webkit-date-and-time-value{text-align:left}
+.plan .card{min-width:0;overflow:hidden}
+.duo.profil{align-items:stretch}
+.profil>.card:first-child{display:flex;flex-direction:column}
+#f-radar{margin:auto 0}
+@media(max-width:600px){#f-radar text{font-size:15px}}
 .photo input{position:absolute;opacity:0;width:1px}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
 .duo>.card{min-width:0}
@@ -2362,9 +2379,20 @@
 .duo ul{margin:0;padding-left:18px;line-height:1.7}
 .plan textarea,.plan input,.plan select{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;border-radius:10px;border:1px solid var(--track);background:#081035;color:var(--ink);font:inherit;font-size:14px}
 .plan label{font-size:12px;color:var(--muted)}
-#f-bar{position:sticky;bottom:0;background:var(--card);padding:10px 14px;border-radius:12px}
+#f-bar{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column-reverse;align-items:flex-end;gap:6px}
+#f-save{width:auto;padding:10px 18px;font-size:14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#f-msg{margin:0;min-height:0;background:var(--card);border-radius:10px;padding:6px 10px}
+#f-msg:empty{display:none}
+[data-fiche]{padding-bottom:70px}
 #players-list h3{grid-column:1/-1;margin:12px 0 4px}
 @media(min-width:700px){.wrap.coach #players-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.wrap.coach #players-list>.player-item{margin:0}}
+</style>
+<style>
+input[type="range"]{display:block;height:8px;margin:14px 0 12px}
+input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
+h1,.p-name,.q-title{overflow-wrap:anywhere}
+.q-head{gap:10px}
+.toggle-group,.coach-toolbar,.tabs,.switch{flex-wrap:wrap}
 </style>
 <script>
 (function(){
@@ -2405,15 +2433,16 @@
   const champ = (i,k,[label,type]) => '<label>'+label+(type==="area"?'<textarea rows="3" id="p'+i+k+'"></textarea>':type==="select"?'<select id="p'+i+k+'"><option value="">–</option><option>À démarrer</option><option>En cours</option><option>Acquis</option></select>':'<input type="'+type+'" id="p'+i+k+'">')+'</label>';
   panels.fiche.innerHTML = '<div class="card identite"><label class="photo"><img id="f-img" alt="Photo du joueur" hidden><span id="f-vide">Ajouter une photo</span>Choisir la photo<input type="file" id="f-file" accept="image/*"></label><div class="f-grid">'+
     field("f-nom","Nom","text")+field("f-prenom","Prénom","text")+field("f-naissance","Date de naissance","date")+field("f-taille","Taille (cm)","number")+field("f-poids","Poids (kg)","number")+
-    '<label>Pied fort<select class="f" id="f-pied"><option value="">–</option><option>Droit</option><option>Gauche</option><option>Les deux</option></select></label>'+field("f-numero","Numéro","number")+
+    '<label>Pied fort<select class="f" id="f-pied"><option value="">–</option><option>Droit</option><option>Gauche</option><option>Les deux</option></select></label>'+
     '<label>Poste<select class="f" id="f-poste">'+Object.keys(POSTES).map(p=>'<option>'+p+'</option>').join("")+'</select></label></div></div>'+
-    '<div class="duo"><div class="card"><h3>Profil du poste</h3><svg id="f-radar" viewBox="-240 -150 480 300" width="100%" role="img" aria-label="Graphique araignée des critères du poste"></svg></div><div class="card"><h3>Notes sur 10</h3><div id="f-notes"></div></div></div>'+
-    '<div class="duo"><div class="card"><h3>Points forts (note de 7 ou plus)</h3><ul id="f-forts"></ul></div><div class="card"><h3>Axes d’amélioration (note de 5 ou moins)</h3><ul id="f-axes"></ul></div></div>'+
+    '<div class="duo profil"><div class="card"><h3>Profil du poste</h3><svg id="f-radar" viewBox="-240 -150 480 300" width="100%" role="img" aria-label="Graphique araignée des critères du poste"></svg></div><div class="card"><h3>Notes sur 10</h3><div id="f-notes"></div></div></div>'+
+    '<div class="duo"><div class="card"><h3>Points forts</h3><ul id="f-forts"></ul></div><div class="card"><h3>Axes d’amélioration</h3><ul id="f-axes"></ul></div></div>'+
     '<div class="card plan"><h3>Plan de développement</h3><button type="button" class="btn-secondary" id="f-pre">Reprendre les axes dans le cycle 1</button></div>'+
     '<div class="duo plan">'+CYCLES.map((t,i)=>'<div class="card"><h3>'+t+'</h3>'+Object.entries(PLAN).map(([k,v])=>champ(i,k,v)).join("")+'</div>').join("")+'</div>'+
-    '<div id="f-bar"><button type="button" id="f-save" style="width:100%">Enregistrer la fiche</button><p class="f-msg" id="f-msg" role="status"></p></div>';
+    '<div id="f-bar"><button type="button" id="f-save">Enregistrer</button><p class="f-msg" id="f-msg" role="status"></p></div>';
   panels.rpe.dataset.panel = "rpe";
   panels.fiche.classList.add("fiche");
+  panels.fiche.dataset.fiche = "";
   [bar, panels.rpe, panels.fiche, panels.suivi].forEach(e => root.insertBefore(e, back));
 
   function show(k){
@@ -2423,7 +2452,7 @@
   }
 
   let notes = {}, loaded = false, key = "";
-  const INFO = {nom:"f-nom",naissance:"f-naissance",numero:"f-numero",taille:"f-taille",poids:"f-poids",pied:"f-pied"};
+  const INFO = {nom:"f-nom",naissance:"f-naissance",taille:"f-taille",poids:"f-poids",pied:"f-pied"};
 
   // Coupe les libellés longs sur deux lignes
   function lignes(c){
