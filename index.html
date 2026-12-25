@@ -94,18 +94,6 @@
   .week-table th:first-child, .week-table td:first-child{position:sticky;left:0;background:var(--card);z-index:1;font-weight:600;}
   .week-table tr.row-alert td:first-child{background:#4a2760;}
   .week-table td.rpe-col, .week-table th.rpe-col{border-left:2px solid var(--accent);}
-  .msg-list{max-height:320px;overflow-y:auto;padding:14px;}
-  .msg-bubble{border-radius:12px;padding:10px 12px;margin-bottom:10px;max-width:85%;}
-  .msg-bubble.coach{background:var(--accent);color:#1a1200;margin-left:auto;}
-  .msg-bubble.joueur{background:var(--track);color:var(--ink);margin-right:auto;}
-  .msg-meta{font-size:11px;opacity:0.75;margin-bottom:3px;font-weight:600;}
-  .msg-content{font-size:14px;white-space:pre-wrap;word-break:break-word;}
-  textarea.msg-input{
-    width:100%;padding:12px;font-size:15px;border-radius:10px;
-    border:1px solid var(--track);background:#081035;color:var(--ink);
-    resize:vertical;min-height:60px;font-family:inherit;margin-bottom:0;
-  }
-
   .schedule-row{
     display:flex;align-items:center;gap:10px;padding:8px 0;
     border-bottom:1px solid var(--track);
@@ -144,7 +132,7 @@
     margin-top:20px;text-decoration:underline;cursor:pointer;background:none;border:none;width:100%;
   }
 
-  #coach-login, #coach-players, #coach-player-detail, #screen-rpe, #screen-messages, #coach-week{display:none;}
+  #coach-login, #coach-players, #coach-player-detail, #screen-rpe, #coach-week{display:none;}
   .error-msg{color:var(--danger);font-size:13px;margin:-6px 0 12px;display:none;}
 
   .coach-toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
@@ -236,7 +224,6 @@
       </div>
       <button id="btn-start">Commencer</button>
       <button id="btn-open-rpe" class="btn-secondary" style="display:none;margin-top:10px;">🏃 Noter ta séance (RPE)</button>
-      <button id="btn-open-messages" class="btn-secondary" style="margin-top:10px;">💬 Messages</button>
     </div>
 
     <!-- Étape 1 : sommeil -->
@@ -421,31 +408,6 @@
     <button class="coach-link" id="btn-rpe-back">← Retour au check-in</button>
   </div>
 
-  <div id="screen-messages">
-    <h1>💬 Messages</h1>
-    <div class="toggle-group" id="msg-type-toggle" data-value="groupe">
-      <button type="button" class="toggle-btn active" data-val="groupe">Groupe</button>
-      <button type="button" class="toggle-btn" data-val="prive">Privé au coach</button>
-    </div>
-    <p class="sub" id="msg-screen-sub" style="margin-top:10px;">Visible par tous les joueurs/parents de ta catégorie.</p>
-
-    <div id="msg-list" class="card msg-list"><div class="loading">Chargement...</div></div>
-
-    <div class="card">
-      <label class="field-label" for="msg-prenom">Ton prénom</label>
-      <div class="autocomplete-wrap">
-        <input type="text" id="msg-prenom" placeholder="Ton prénom" autocomplete="off" style="margin-bottom:14px;">
-        <div class="suggestions" id="msg-prenom-suggestions"></div>
-      </div>
-      <label class="field-label" for="msg-content">Message</label>
-      <textarea id="msg-content" class="msg-input" placeholder="Écris ton message..."></textarea>
-    </div>
-
-    <button id="btn-msg-send">Envoyer</button>
-    <button class="btn-secondary" id="btn-msg-refresh" style="margin-top:10px;">Actualiser</button>
-    <button class="coach-link" id="btn-msg-back">← Retour au check-in</button>
-  </div>
-
   <div id="coach-week">
     <button class="coach-link" id="btn-week-back" style="text-align:left;margin:0 0 10px;padding:0;">← Joueurs</button>
     <h1 id="week-title">📅 Semaine</h1>
@@ -488,12 +450,6 @@
     <div id="categorie-tools-wrap" style="display:none;margin-bottom:14px;">
       <button class="btn-secondary" id="btn-open-week" style="width:100%;margin-bottom:14px;">📅 Vue semaine (réponses par jour)</button>
       <button class="btn-delete" id="btn-delete-categorie" style="display:none;width:100%;padding:12px;">🗑 Supprimer toute cette catégorie</button>
-      <div class="card" style="margin-bottom:14px;padding:14px;">
-        <div class="field-label">💬 Discussion de groupe</div>
-        <div id="coach-group-list" class="msg-list" style="padding:0;margin-bottom:10px;"></div>
-        <textarea id="coach-group-input" class="msg-input" placeholder="Message à toute la catégorie..."></textarea>
-        <button class="btn-secondary" id="btn-coach-group-send" style="width:100%;margin-top:8px;">Envoyer au groupe</button>
-      </div>
       <div id="rpe-settings-card" class="card" style="display:none;margin-top:14px;padding:14px;">
         <button type="button" id="btn-toggle-schedule-view" style="width:100%;background:none;border:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
           <span>
@@ -538,13 +494,6 @@
       <button class="btn-secondary" id="btn-export-player">Export CSV</button>
     </div>
     <div id="player-table-container" class="table-wrap"></div>
-
-    <h1 style="margin-top:26px;font-size:17px;">💬 Messages privés</h1>
-    <div class="card" style="padding:14px;">
-      <div id="coach-private-list" class="msg-list" style="padding:0;margin-bottom:10px;"></div>
-      <textarea id="coach-private-input" class="msg-input" placeholder="Répondre à ce joueur / ses parents..."></textarea>
-      <button class="btn-secondary" id="btn-coach-private-send" style="width:100%;margin-top:8px;">Envoyer</button>
-    </div>
 
     <h1 style="margin-top:26px;font-size:17px;">🏃 Charge d'entraînement (RPE)</h1>
     <div id="rpe-acwr-card" class="card" style="display:none;"></div>
@@ -701,9 +650,9 @@
   // ---------- Réglages par catégorie ----------
   // Clé = début du nom de catégorie (insensible à la casse, espaces et tirets).
   // Pour désactiver d'autres fonctions pour une autre catégorie, ajouter une ligne ici.
-  // Fonctions désactivables : hydratation, alimentation, etirements, messages
+  // Fonctions désactivables : hydratation, alimentation, etirements
   const CATEGORY_CONFIG = {
-    "U17": { hydratation: false, alimentation: false, etirements: false, messages: false },
+    "U17": { hydratation: false, alimentation: false, etirements: false },
     "U14": { hydratation: false, alimentation: false }
   };
   function normCat(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
@@ -728,7 +677,6 @@
     const etirQ = document.getElementById("toggle-etirements").closest(".question");
     etirQ.style.display = etirOn ? "" : "none";
     etirQ.style.marginTop = (hydraOn || alimOn) ? "26px" : "0";
-    document.getElementById("btn-open-messages").style.display = featureEnabled(cat, "messages") ? "block" : "none";
     document.querySelector('.progress .seg[data-seg="4"]').style.display = routineOn ? "" : "none";
     step3Next.style.display = routineOn ? "" : "none";
     const target = routineOn ? sendBtnHome : step3Next.parentElement;
@@ -886,14 +834,13 @@
   // ---------- Espace coach ----------
   const screenForm = document.getElementById("screen-form");
   const screenRpe = document.getElementById("screen-rpe");
-  const screenMessages = document.getElementById("screen-messages");
   const coachLogin = document.getElementById("coach-login");
   const coachPlayers = document.getElementById("coach-players");
   const coachPlayerDetail = document.getElementById("coach-player-detail");
   const coachWeek = document.getElementById("coach-week");
   const coachError = document.getElementById("coach-error");
 
-  const allScreens = [screenForm, screenRpe, screenMessages, coachLogin, coachPlayers, coachPlayerDetail, coachWeek];
+  const allScreens = [screenForm, screenRpe, coachLogin, coachPlayers, coachPlayerDetail, coachWeek];
   function showScreen(el){
     allScreens.forEach(s => s.style.display = "none");
     el.style.display = "block";
@@ -1017,7 +964,9 @@
       btn.textContent = "Se connecter";
 
       if(error){
-        coachError.textContent = "Connexion refusée : " + error.message;
+        coachError.textContent = (error.code === "user_banned" || /banned/i.test(error.message))
+          ? "Erreur technique. Réessaie plus tard."
+          : "Connexion refusée : " + error.message;
         coachError.style.display = "block";
         return;
       }
@@ -1107,7 +1056,6 @@
       return;
     }
     card.style.display = "block";
-    loadCoachGroup(cat);
     document.getElementById("rpe-schedule-detail").style.display = "none";
     document.getElementById("rpe-schedule-caret").textContent = "▸";
     document.getElementById("rpe-schedule-status").style.display = "none";
@@ -1519,18 +1467,17 @@
       return;
     }
     const sortedDesc = [...currentPlayerEntries].sort((a,b) => b.created_at.localeCompare(a.created_at));
-    let html = "<table><thead><tr><th>Date</th>";
-    tableLabels.forEach(l => html += "<th>" + l + "</th>");
-    html += "<th></th></tr></thead><tbody>";
+    let html = "";
     sortedDesc.forEach(e => {
-      const alertRow = (e.douleur !== null && e.douleur !== undefined && e.douleur >= 6);
-      html += "<tr" + (alertRow ? ' class="row-alert"' : "") + ">";
-      html += "<td>" + escapeHtml(formatDate(e.created_at)) + "</td>";
-      tableCols.forEach(c => html += "<td>" + escapeHtml(formatCellValue(c, e[c])) + "</td>");
-      html += '<td><button class="btn-delete" data-id="' + e.id + '">🗑</button></td>';
-      html += "</tr>";
+      const alertRow = (e.douleur !== null && e.douleur !== undefined && e.douleur >= 6) || e.malade === true;
+      const sc = computeThemeScores(e);
+      const pastilles = Object.keys(THEME_COLORS).map(k =>
+        '<b style="color:' + THEME_COLORS[k] + '">' + (sc[k] === null ? "-" : sc[k].toFixed(1)) + '</b>').join("");
+      html += '<details class="rep' + (alertRow ? " rep-alert" : "") + '"><summary><span>' + escapeHtml(formatDate(e.created_at)) +
+        (alertRow ? " ⚠️" : "") + '</span><span class="rep-scores">' + pastilles + '</span></summary><div class="rep-grid">';
+      tableCols.forEach((c, i) => html += '<div><small>' + tableLabels[i] + '</small><strong>' + escapeHtml(formatCellValue(c, e[c])) + '</strong></div>');
+      html += '</div><button class="btn-delete" data-id="' + e.id + '">🗑 Supprimer</button></details>';
     });
-    html += "</tbody></table>";
     tableContainer.innerHTML = html;
     bindDeleteButtons(tableContainer, async () => {
       await loadAllEntries();
@@ -1538,7 +1485,6 @@
     });
 
     loadPlayerRpe(name, categorie);
-    loadCoachPrivate();
   }
 
   function buildPerEntrySeries(entries){
@@ -1572,7 +1518,7 @@
     const wrapper = canvas.parentElement;
     const dpr = window.devicePixelRatio || 1;
     const visibleWidth = wrapper.clientWidth - 20;
-    const cssHeight = 200;
+    const cssHeight = 320;
     const minSpacing = 26;
     const n = series.length;
     const cssWidth = Math.max(visibleWidth, n > 1 ? (n - 1) * minSpacing + 46 : visibleWidth);
@@ -1727,6 +1673,50 @@
     return { label: "Risque élevé", color: "#e63946" };
   }
 
+  // Forme du moment : 7 derniers jours, dernier questionnaire et graphiques RPE
+  function formeHtml(entries){
+    const jour = 86400000, now = Date.now();
+    const age = e => now - new Date(e.created_at).getTime();
+    const sem = entries.filter(e => age(e) < 7 * jour);
+    const moy = k => { const v = avg(sem.map(e => e[k])); return v === null ? "-" : v.toFixed(1); };
+    const bloc = (t, v) => '<div><small>' + t + '</small><strong>' + v + '</strong></div>';
+    let h = '<div class="rep-grid" style="padding:0 0 12px">' + bloc("Séances (7 j)", sem.length) +
+      bloc("Charge (7 j)", sem.reduce((a, e) => a + e.rpe * e.duree_min, 0)) +
+      bloc("RPE moyen (7 j)", moy("rpe")) + bloc("Plaisir moyen (7 j)", moy("plaisir"));
+    const last = currentPlayerEntries[currentPlayerEntries.length - 1];
+    if(last){
+      const sc = computeThemeScores(last);
+      Object.keys(THEME_LABELS).forEach(k => h += bloc(THEME_LABELS[k] + " · " + new Date(last.created_at).toLocaleDateString("fr-FR", {day:"2-digit", month:"2-digit"}), sc[k] === null ? "-" : sc[k].toFixed(1)));
+    }
+    h += '</div>';
+
+    // Charge par semaine glissante, 6 dernières semaines
+    const semaines = [5,4,3,2,1,0].map(n => entries.filter(e => Math.floor(age(e) / (7 * jour)) === n).reduce((a, e) => a + e.rpe * e.duree_min, 0));
+    const max = Math.max(...semaines, 1);
+    const texte = (x, y, t) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="11" fill="#96a8d6">' + t + '</text>';
+    h += '<small class="g-titre">Charge par semaine</small><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Charge par semaine">';
+    semaines.forEach((v, i) => {
+      const x = 8 + i * 59, ht = v / max * 105;
+      h += '<rect x="' + x + '" y="' + (125 - ht) + '" width="49" height="' + ht + '" rx="4" fill="' + (i === 5 ? "#c9a24a" : "#3a57b5") + '"/>' +
+        texte(x + 24, 119 - ht, v) + texte(x + 24, 143, i === 5 ? "7 j" : "S-" + (5 - i));
+    });
+    h += '</svg>';
+
+    // RPE et plaisir sur les 10 dernières séances
+    const der = entries.slice(0, 10).reverse();
+    const x = i => der.length > 1 ? 24 + i * 312 / (der.length - 1) : 180;
+    const y = v => 110 - (v - 1) * 100 / 9;
+    h += '<small class="g-titre"><b style="color:#e63946">● RPE</b> &nbsp; <b style="color:#2ecc71">● Plaisir</b> · 10 dernières séances</small><svg viewBox="0 0 360 130" width="100%" role="img" aria-label="RPE et plaisir">';
+    [1,4,7,10].forEach(v => h += '<line x1="18" x2="354" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1f3583"/>' + texte(8, y(v) + 4, v));
+    [["rpe","#e63946"],["plaisir","#2ecc71"]].forEach(([k, c]) => {
+      const pts = der.map((e, i) => (e[k] === null || e[k] === undefined) ? null : [x(i), y(e[k])]).filter(Boolean);
+      h += '<polyline fill="none" stroke="' + c + '" stroke-width="2.5" points="' + pts.map(q => q.join(",")).join(" ") + '"/>' +
+        pts.map(q => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.5" fill="' + c + '"/>').join("");
+    });
+    der.forEach((e, i) => { if(i === 0 || i === der.length - 1) h += texte(x(i), 126, new Date(e.created_at).toLocaleDateString("fr-FR", {day:"2-digit", month:"2-digit"})); });
+    return h + '</svg>';
+  }
+
   async function loadPlayerRpe(name, categorie){
     const card = document.getElementById("rpe-acwr-card");
     const tableContainer = document.getElementById("rpe-table-container");
@@ -1752,13 +1742,13 @@
       const status = getAcwrStatus(stats.acwr, stats.enoughData);
       card.style.display = "block";
       card.innerHTML =
-        '<div class="field-label">Charge actuelle (EWMA)</div>' +
+        '<div class="field-label">Forme du moment</div>' +
+        '<div style="font-size:22px;font-weight:800;margin-bottom:10px;color:' + status.color + ';">' + status.label + '</div>' +
         '<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:8px;">' +
           '<div><div style="font-size:11px;color:var(--muted);">Aiguë (7j)</div><div style="font-size:18px;font-weight:700;">' + Math.round(stats.acute) + '</div></div>' +
           '<div><div style="font-size:11px;color:var(--muted);">Chronique (28j)</div><div style="font-size:18px;font-weight:700;">' + Math.round(stats.chronic) + '</div></div>' +
           '<div><div style="font-size:11px;color:var(--muted);">ACWR</div><div style="font-size:18px;font-weight:700;color:' + status.color + ';">' + (stats.acwr !== null ? stats.acwr.toFixed(2) : "-") + '</div></div>' +
-        '</div>' +
-        '<div style="font-size:13px;font-weight:600;color:' + status.color + ';">' + status.label + '</div>';
+        '</div>' + formeHtml(entries);
 
       const combined = computeCombinedRisk(currentPlayerEntries, entries);
       if(combined.risk){
@@ -1768,14 +1758,16 @@
           '🚨 Charge d\'entraînement élevée (ACWR ' + combined.acwr.toFixed(2) + ') ET récupération faible sur ses ' + combined.nbJours + ' dernières réponses — accumulation à risque, à surveiller de près.</div>';
       }
 
-      let html = "<table><thead><tr><th>Date</th><th>Type</th><th>RPE</th><th>Durée</th><th>Plaisir</th><th>Charge</th><th></th></tr></thead><tbody>";
+      let html = "";
       entries.forEach(e => {
-        html += "<tr><td>" + escapeHtml(formatDate(e.created_at)) + "</td>" +
-          "<td>" + (e.type === "match" ? "Match" : "Entraînement") + "</td>" +
-          "<td>" + e.rpe + "</td><td>" + e.duree_min + " min</td><td>" + ((e.plaisir !== null && e.plaisir !== undefined) ? e.plaisir + "/10" : "-") + "</td><td>" + (e.rpe * e.duree_min) + "</td>" +
-          "<td><button class=\"btn-delete\" data-id=\"" + e.id + "\">🗑</button></td></tr>";
+        const plaisir = (e.plaisir !== null && e.plaisir !== undefined) ? e.plaisir + "/10" : "-";
+        const champ = (t, v) => '<div><small>' + t + '</small><strong>' + v + '</strong></div>';
+        const type = e.type === "match" ? "Match" : "Entraînement";
+        html += '<details class="rep"><summary><span>' + escapeHtml(formatDate(e.created_at)) + ' · ' + type +
+          '</span><span class="rep-scores"><b>RPE ' + e.rpe + '</b></span></summary><div class="rep-grid">' +
+          champ("RPE", e.rpe + "/10") + champ("Durée", e.duree_min + " min") + champ("Plaisir", plaisir) + champ("Charge", e.rpe * e.duree_min) +
+          '</div><button class="btn-delete" data-id="' + e.id + '">🗑 Supprimer</button></details>';
       });
-      html += "</tbody></table>";
       tableContainer.innerHTML = html;
 
       bindDeleteButtons(tableContainer, () => loadPlayerRpe(name, categorie), "rpe_entries");
@@ -1783,108 +1775,6 @@
       tableContainer.innerHTML = '<div class="empty-state">Erreur de lecture RPE.</div>';
     }
   }
-
-  // ---------- Messagerie ----------
-  async function fetchMessages(categorie, type, prenom){
-    let q = sb.from("messages").select("*").eq("categorie", categorie).eq("type", type).order("created_at", { ascending: true });
-    if(type === "prive") q = q.eq("prenom", prenom);
-    const { data, error } = await q;
-    if(error){ showDebug(error.message); return []; }
-    return data || [];
-  }
-  async function postMessage(row){
-    const { error } = await sb.from("messages").insert([row]);
-    if(error){ showDebug(error.message); return false; }
-    return true;
-  }
-  function renderMessages(container, rows, canDelete, onDeleted){
-    if(rows.length === 0){ container.innerHTML = '<div class="empty-state">Aucun message pour l\'instant.</div>'; return; }
-    container.innerHTML = rows.map(m =>
-      '<div class="msg-bubble ' + (m.auteur_role === "coach" ? "coach" : "joueur") + '">' +
-      '<div class="msg-meta">' + escapeHtml(m.auteur) + (m.auteur_role === "coach" ? " (coach)" : "") + ' · ' + escapeHtml(formatDate(m.created_at)) +
-      (canDelete ? ' <button class="btn-delete" data-id="' + m.id + '" style="padding:2px 6px;font-size:11px;">🗑</button>' : '') +
-      '</div><div class="msg-content">' + escapeHtml(m.contenu) + '</div></div>'
-    ).join("");
-    if(canDelete) bindDeleteButtons(container, onDeleted, "messages");
-    container.scrollTop = container.scrollHeight;
-  }
-
-  // Côté joueur / parent
-  const msgTypeGroup = document.getElementById("msg-type-toggle");
-  async function loadPlayerMessages(){
-    const list = document.getElementById("msg-list");
-    const type = msgTypeGroup.dataset.value;
-    const prenom = document.getElementById("msg-prenom").value.trim();
-    if(type === "prive" && !prenom){
-      list.innerHTML = '<div class="empty-state">Entre ton prénom pour voir ta conversation privée.</div>';
-      return;
-    }
-    list.innerHTML = '<div class="loading">Chargement...</div>';
-    renderMessages(list, await fetchMessages(getCategorie(), type, prenom), false);
-  }
-  msgTypeGroup.querySelectorAll(".toggle-btn").forEach(btn => btn.addEventListener("click", () => {
-    msgTypeGroup.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    msgTypeGroup.dataset.value = btn.dataset.val;
-    document.getElementById("msg-screen-sub").textContent = btn.dataset.val === "groupe"
-      ? "Visible par tous les joueurs/parents de ta catégorie."
-      : "Conversation privée entre toi et le coach.";
-    loadPlayerMessages();
-  }));
-  setupAutocomplete("msg-prenom", "msg-prenom-suggestions", () => {
-    const cat = getCategorie();
-    return rosterByCategorie[cat] ? [...rosterByCategorie[cat]].sort((a,b) => a.localeCompare(b, "fr")) : [];
-  });
-  document.getElementById("msg-prenom").addEventListener("change", loadPlayerMessages);
-  document.getElementById("btn-open-messages").addEventListener("click", () => {
-    const p = document.getElementById("prenom").value.trim();
-    if(p) document.getElementById("msg-prenom").value = p;
-    showScreen(screenMessages);
-    loadPlayerMessages();
-  });
-  document.getElementById("btn-msg-back").addEventListener("click", () => showScreen(screenForm));
-  document.getElementById("btn-msg-refresh").addEventListener("click", loadPlayerMessages);
-  document.getElementById("btn-msg-send").addEventListener("click", async () => {
-    const prenom = document.getElementById("msg-prenom").value.trim();
-    const contenu = document.getElementById("msg-content").value.trim();
-    if(!prenom){ alert("Entre ton prénom."); return; }
-    if(!contenu){ alert("Écris un message."); return; }
-    const ok = await postMessage({ categorie: getCategorie(), type: msgTypeGroup.dataset.value, prenom, auteur: prenom, auteur_role: "joueur", contenu });
-    if(ok){ document.getElementById("msg-content").value = ""; loadPlayerMessages(); }
-  });
-
-  // Côté coach : groupe (catégorie) et privé (fiche joueur)
-  async function loadCoachGroup(cat){
-    const list = document.getElementById("coach-group-list");
-    list.parentElement.style.display = featureEnabled(cat, "messages") ? "" : "none";
-    if(!featureEnabled(cat, "messages")) return;
-    renderMessages(list, await fetchMessages(cat, "groupe"), true, () => loadCoachGroup(cat));
-  }
-  document.getElementById("btn-coach-group-send").addEventListener("click", async () => {
-    const cat = getRpeTargetCategorie();
-    const contenu = document.getElementById("coach-group-input").value.trim();
-    if(!cat || !contenu) return;
-    if(await postMessage({ categorie: cat, type: "groupe", prenom: null, auteur: "Coach", auteur_role: "coach", contenu })){
-      document.getElementById("coach-group-input").value = "";
-      loadCoachGroup(cat);
-    }
-  });
-  async function loadCoachPrivate(){
-    const list = document.getElementById("coach-private-list");
-    const msgOn = featureEnabled(currentPlayerCategorie, "messages");
-    list.parentElement.style.display = msgOn ? "" : "none";
-    list.parentElement.previousElementSibling.style.display = msgOn ? "" : "none";
-    if(!msgOn) return;
-    renderMessages(list, await fetchMessages(currentPlayerCategorie, "prive", currentPlayerName), true, loadCoachPrivate);
-  }
-  document.getElementById("btn-coach-private-send").addEventListener("click", async () => {
-    const contenu = document.getElementById("coach-private-input").value.trim();
-    if(!contenu) return;
-    if(await postMessage({ categorie: currentPlayerCategorie, type: "prive", prenom: currentPlayerName, auteur: "Coach", auteur_role: "coach", contenu })){
-      document.getElementById("coach-private-input").value = "";
-      loadCoachPrivate();
-    }
-  });
 
   // ---------- Vue semaine (coach) : réponses par jour ----------
   const JOURS_COURTS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
@@ -2441,7 +2331,7 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   const $ = id => document.getElementById(id);
   const root = $("coach-player-detail"), alerts = $("player-alerts"), back = $("btn-to-form-from-detail");
   const bar = document.createElement("div"); bar.className = "tabs"; bar.setAttribute("role","tablist");
-  const panels = {}, names = {fiche:"Fiche joueur", dev:"Développement", rpe:"Questionnaire RPE", suivi:"Suivi"};
+  const panels = {}, names = {fiche:"Fiche joueur", dev:"Développement", rpe:"RPE", suivi:"Suivi"};
   for(const k in names){
     const b = document.createElement("button"); b.type="button"; b.textContent=names[k]; b.dataset.tab=k;
     b.onclick = () => show(k); bar.appendChild(b);
@@ -2454,9 +2344,6 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
 
   const slider = (id,label,min,max,val,step) =>
     '<div class="f-row"><label for="'+id+'">'+label+'</label><b id="'+id+'-v">'+val+'</b></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+val+'">';
-  panels.rpe.innerHTML = '<div class="card" style="padding:14px"><label class="f-full">Type<select class="f" id="c-type"><option value="entrainement">Entraînement</option><option value="match">Match</option></select></label>'+
-    slider("c-rpe","Difficulté ressentie (RPE)",1,10,5)+slider("c-dur","Durée (min)",0,120,60,5)+slider("c-pla","Plaisir pris",1,10,5)+
-    '<button type="button" id="c-send" style="margin-top:12px;width:100%">Enregistrer le RPE</button><p class="f-msg" id="c-msg" role="status"></p></div>';
   rpeOld.forEach(e => panels.rpe.appendChild(e));
 
   const field = (id,label,type) => '<label>'+label+'<input id="'+id+'" type="'+type+'"></label>';
@@ -2540,7 +2427,6 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   }
   function mark(){ sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === sel.value)); }
   sel.onchange = sliders;
-  ["c-rpe","c-dur","c-pla"].forEach(id => $(id).oninput = e => $(id+"-v").textContent = e.target.value);
 
   let photo = null;
   function montrer(src){
@@ -2590,14 +2476,6 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
     const { error } = await sb.from("player_profiles").upsert(row, {onConflict:"prenom,categorie"});
     $("f-save").disabled = false;
     $("f-msg").textContent = error ? "Échec : " + error.message : "Fiche enregistrée";
-  };
-  $("c-send").onclick = async () => {
-    const name = currentPlayerName, cat = currentPlayerCategorie;
-    $("c-send").disabled = true;
-    const { error } = await sb.from("rpe_entries").insert([{prenom:name, categorie:cat, type:$("c-type").value, rpe:+$("c-rpe").value, duree_min:+$("c-dur").value, plaisir:+$("c-pla").value}]);
-    $("c-send").disabled = false;
-    $("c-msg").textContent = error ? "Échec : " + error.message : "RPE enregistré";
-    if(!error){ await loadAllEntries(); if(name===currentPlayerName) loadPlayerRpe(name,cat); }
   };
 
   const screen = showScreen;
@@ -2870,7 +2748,7 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   openPlayerDetail = function(name, cat){
     open(name, cat);
     const k = JSON.stringify([name,cat]);
-    if(k !== key){ key = k; $("c-msg").textContent = ""; show("fiche"); load(); }
+    if(k !== key){ key = k; show("fiche"); load(); }
   };
   $("btn-back-to-players").addEventListener("click", () => key = "");
 })();
@@ -2887,6 +2765,19 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
 #coach-players .menu button{width:100%;height:100%;margin:0;padding:12px 6px;font-size:13px;font-weight:600;line-height:1.3;border-radius:12px}
 .menu button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
 #rpe-settings-card[hidden]{display:none!important}
+#player-table-container,#rpe-table-container{background:none;overflow:visible}
+.rep{background:var(--card);border-radius:12px;margin-bottom:8px;padding:0 14px}
+.rep summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+.rep summary::-webkit-details-marker{display:none}
+.rep summary::before{content:"▸";color:var(--accent)}
+.rep[open] summary::before{content:"▾"}
+.rep summary>span:first-of-type{flex:1}
+.rep-scores{display:flex;gap:12px}
+.rep-alert{box-shadow:inset 3px 0 0 var(--danger)}
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding-bottom:12px}
+.rep-grid small,.g-titre{display:block;color:var(--muted);font-size:11px}
+.rep-grid strong{font-size:16px}
+.rep .btn-delete{margin-bottom:12px}
 
 #coach-players .switch{justify-content:flex-start;margin-bottom:10px;gap:6px}
 #coach-players .switch button{flex:none;width:auto;margin:0;padding:7px 14px;font-size:13px;border-width:1px;border-radius:20px}
@@ -2903,13 +2794,12 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   const menu = document.createElement("div"); menu.className = "menu";
   const bouton = texte => { const b = document.createElement("button"); b.type = "button"; b.className = "btn-secondary"; b.textContent = texte; return b; };
   const semaine = $("btn-open-week"); semaine.textContent = "📅 Vue semaine"; semaine.removeAttribute("style");
-  const comparer = $("c-open"), message = bouton("💬 Message au groupe"), horaires = bouton("🏋️ Planning RPE");
+  const comparer = $("c-open"), horaires = bouton("🏋️ Planning RPE");
   menu.append(semaine, comparer, horaires);
   $("categorie-filter-wrap").after(menu);
 
   // Un seul panneau ouvert à la fois
-  const groupe = $("coach-group-input").closest(".card");
-  const panneaux = [[message, groupe], [horaires, planning]];
+  const panneaux = [[horaires, planning]];
   function ouvrir(cible){
     panneaux.forEach(([b, carte]) => {
       const ouvert = b === cible && b.getAttribute("aria-expanded") !== "true";
@@ -2917,7 +2807,6 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
     });
     if(cible === horaires && !planning.hidden && $("rpe-schedule-detail").style.display === "none") $("btn-toggle-schedule-view").click();
   }
-  message.onclick = () => ouvrir(message);
   horaires.onclick = () => ouvrir(horaires);
   $("btn-toggle-schedule-view").style.display = "none";
   ecran.addEventListener("click", e => {
@@ -2929,7 +2818,7 @@ h1,.p-name,.q-title{overflow-wrap:anywhere}
   // Les boutons suivent les droits déjà gérés par l'application
   function suivre(){
     const actif = outils.style.display !== "none";
-    semaine.style.display = message.style.display = actif ? "" : "none";
+    semaine.style.display = actif ? "" : "none";
     horaires.style.display = actif && planning.style.display !== "none" ? "" : "none";
     if(!actif) ouvrir(null);
   }
